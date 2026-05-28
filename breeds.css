@@ -1,0 +1,412 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #d4d4d4;
+    color: #1a1a1a;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* темная тема */
+
+
+body.dark-theme {
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+}
+
+body.dark-theme .page-header {
+    background: linear-gradient(135deg, #16213e, #0f3460);
+    border-bottom-color: #533483;
+}
+
+body.dark-theme .page-title {
+    color: #e0e0e0;
+}
+
+body.dark-theme .nav-btn {
+    background: linear-gradient(135deg, #16213e, #533483);
+    color: #e0e0e0;
+    border-color: #533483;
+}
+
+body.dark-theme .nav-btn:hover {
+    background: linear-gradient(135deg, #533483, #e94560);
+    border-color: #e94560;
+}
+
+body.dark-theme .nav-btn.active {
+    background: linear-gradient(135deg, #e94560, #533483);
+    border-color: #e94560;
+}
+
+body.dark-theme .breed-section {
+    background-color: #16213e;
+    border-color: #533483;
+}
+
+body.dark-theme .breed-details li {
+    color: #c0c0c0;
+}
+
+body.dark-theme .breed-details strong {
+    color: #e94560;
+}
+
+body.dark-theme .page-footer {
+    background-color: #0f3460;
+    color: #a0a0a0;
+}
+
+
+/* кнопка переключения темы */
+
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 60px;
+    height: 30px;
+    border-radius: 15px;
+    border: 2px solid #888;
+    background-color: #d4d4d4;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+}
+
+.theme-toggle:hover {
+    border-color: #e94560;
+    transform: scale(1.1);
+}
+
+body.dark-theme .theme-toggle {
+    background-color: #533483;
+    border-color: #e94560;
+}
+
+.theme-icon {
+    font-size: 14px;
+    z-index: 2;
+    line-height: 1;
+    transition: opacity 0.4s ease;
+}
+
+.theme-icon.light {
+    opacity: 1;
+}
+
+.theme-icon.dark {
+    opacity: 0.3;
+}
+
+body.dark-theme .theme-icon.light {
+    opacity: 0.3;
+}
+
+body.dark-theme .theme-icon.dark {
+    opacity: 1;
+}
+
+.theme-toggle-bg {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: transform 0.4s ease;
+}
+
+body.dark-theme .theme-toggle-bg {
+    transform: translateX(30px);
+    background-color: #0f3460;
+}
+
+
+/* шапка страницы */
+
+
+.page-header {
+    background: #A9A9A9;
+    padding: 20px 40px;
+    border-bottom: 2px solid #666;
+    transition: all 0.4s ease;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.page-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.4s ease;
+}
+
+.paw-icon {
+    font-size: 36px;
+}
+
+
+/* нав */
+
+
+.top-nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid #666;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #c4c4c4, #a8a8a8);
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-btn:hover {
+    background: linear-gradient(135deg, #888, #666);
+    color: #fff;
+    border-color: #666;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.nav-btn.active {
+    background: linear-gradient(135deg, #6a6a6a, #4a4a4a);
+    color: #fff;
+    border-color: #4a4a4a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+
+/* нав под шапкой */
+
+
+.nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    gap: 20px;
+}
+
+.nav-buttons-left,
+.nav-buttons-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* основной контент */
+
+
+.main-content {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+/* породы */
+
+
+.breed-section {
+    display: flex;
+    gap: 25px;
+    background-color: #e8e8e8;
+    border-radius: 20px;
+    padding: 25px;
+    border: 2px solid #b8b8b8;
+    transition: all 0.4s ease;
+    align-items: flex-start;
+}
+
+.breed-section:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-color: #888;
+}
+
+.breed-image-container {
+    flex-shrink: 0;
+    width: 280px;
+    height: 280px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid #999;
+    transition: all 0.3s ease;
+}
+
+.breed-section:hover .breed-image-container {
+    border-color: #e94560;
+    transform: scale(1.02);
+}
+
+.breed-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.breed-image-container:hover .breed-image {
+    transform: scale(1.05);
+}
+
+.breed-info {
+    flex: 1;
+    padding: 10px 0;
+}
+
+.breed-details {
+    list-style: none;
+    padding: 0;
+}
+
+.breed-details li {
+    margin-bottom: 12px;
+    padding-left: 15px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #333;
+    transition: color 0.4s ease;
+}
+
+.breed-details li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #666;
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.breed-details strong {
+    color: #2c2c2c;
+    font-weight: 700;
+    transition: color 0.4s ease;
+}
+
+
+/* подвал */
+
+
+.page-footer {
+    background-color: #6a6a6a;
+    padding: 20px 40px;
+    text-align: center;
+    color: #ddd;
+    font-size: 13px;
+    margin-top: 40px;
+    transition: all 0.4s ease;
+}
+
+/* мадиа */
+
+
+@media (max-width: 900px) {
+    .breed-section {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .breed-image-container {
+        width: 100%;
+        max-width: 400px;
+        height: 300px;
+        margin: 0 auto;
+    }
+
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .page-title {
+        justify-content: center;
+    }
+
+    .top-nav {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .page-header {
+        padding: 15px 20px;
+    }
+
+    .page-title {
+        font-size: 24px;
+    }
+
+    .paw-icon {
+        font-size: 28px;
+    }
+
+    .nav-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+
+    .breed-image-container {
+        height: 250px;
+    }
+
+    .breed-details li {
+        font-size: 13px;
+    }
+
+    .theme-toggle {
+        top: 10px;
+        right: 10px;
+    }
+}
+
+@media (max-width: 400px) {
+    .breed-image-container {
+        height: 200px;
+    }
+
+    .breed-section {
+        padding: 15px;
+    }
+}

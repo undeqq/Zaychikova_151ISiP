@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Породы кошек</title>
+    <link rel="stylesheet" href="breeds.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <span class="theme-icon light">☀️</span>
+        <span class="theme-icon dark">🌙</span>
+        <div class="theme-toggle-bg"></div>
+    </button>
+    <header class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">
+                Породы:
+                <span class="paw-icon"></span>
+            </h1>
+        </div>
+    </header>
+
+    <section class="nav-buttons">
+        <div class="nav-buttons-left">
+            <a href="index.html">
+                <button class="nav-btn">Главная</button>
+            </a>
+            <a href="breeds_cat.html">
+                <button class="nav-btn">Породы кошек</button>
+            </a>
+        </div>
+        <div class="nav-buttons-right">
+            <a href="care_and_health.html">
+                <button class="nav-btn">Уход и здоровье</button>
+            </a>
+            <a href="">
+                <button class="nav-btn">Уход и FAQ</button>
+            </a>
+        </div>
+    </section>
+    <main class="main-content">
+        <section class="breed-section">
+            <div class="breed-image-container">
+                <img src="bengal_cat.png" alt="Бенгальская кошка" class="breed-image">
+            </div>
+            <div class="breed-info">
+                <ul class="breed-details">
+                    <li><strong>Происхождение:</strong> США, 1960-1980-е годы (результат скрещивания азиатской леопардовой кошки с домашними кошками).</li>
+                    <li><strong>Размер:</strong> средний-крупный (вес самцов — 4-7 кг, самок — 3-5 кг).</li>
+                    <li><strong>Окрас:</strong> пятнистый или мраморный на золотисто-коричневом, бежевой или серебристой основе; чётко выраженные контрастные узоры.</li>
+                    <li><strong>Характер:</strong> активный, игривый, любознательный, общительный; сохраняет охотничьи инстинкты, любит воду и высокие места.</li>
+                    <li><strong>Уход:</strong> регулярное вычёсывание (1-2 раза в неделю), доступ к вертикальным пространствам и игрушкам, сбалансированное питание, контроль веса.</li>
+                    <li><strong>Продолжительность жизни:</strong> 12-16 лет.</li>
+                    <li><strong>Заболевания:</strong> гипертрофическая кардиомиопатия, воспалительные заболевания кишечника, синдром плоской грудной клетки (у котят).</li>
+                </ul>
+            </div>
+        </section>
+        <section class="breed-section">
+            <div class="breed-image-container">
+                <img src="britan_cat.png" alt="Британская кошка" class="breed-image">
+            </div>
+            <div class="breed-info">
+                <ul class="breed-details">
+                    <li><strong>Происхождение:</strong> Великобритания, XIX век (формирование породы на основе местных короткошёрстных кошек).</li>
+                    <li><strong>Размер:</strong> средний-крупный (вес — 4-8 кг).</li>
+                    <li><strong>Окрас:</strong> широкий спектр (голубые — голубой, чёрный, лиловый, шоколадный; табби, биколор, колор-пойнт и др.).</li>
+                    <li><strong>Характер:</strong> спокойный, уравновешенный, ненавязчивый; умеренно игривый, предпочитает размеренный образ жизни.</li>
+                    <li><strong>Уход:</strong> вычёсывание 1-2 раза в неделю, регулярная чистка зубов, контроль веса (склонны к ожирению).</li>
+                    <li><strong>Продолжительность жизни:</strong> 12-18 лет.</li>
+                    <li><strong>Заболевания:</strong> поликистоз почек, гипертрофическая кардиомиопатия, заболевания дёсен.</li>
+                </ul>
+            </div>
+        </section>
+        <section class="breed-section">
+            <div class="breed-image-container">
+                <img src="mein_cat.png" alt="Мейн-кун" class="breed-image">
+            </div>
+            <div class="breed-info">
+                <ul class="breed-details">
+                    <li><strong>Происхождение:</strong> США, XIX век.</li>
+                    <li><strong>Размер:</strong> крупный (вес 8-10 кг).</li>
+                    <li><strong>Окрас:</strong> разнообразный (табби, солид, биколор).</li>
+                    <li><strong>Характер:</strong> дружелюбный, любознательный, неагрессивный.</li>
+                    <li><strong>Уход:</strong> регулярное вычёсывание (2-3 раза в неделю), контроль веса, активные игры.</li>
+                    <li><strong>Продолжительность жизни:</strong> 12-15 лет.</li>
+                    <li><strong>Заболевания:</strong> гипертрофическая кардиомиопатия, дисплазия тазобедренного сустава.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>© Зайчикова Д.С.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            if (body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

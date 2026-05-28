@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Всё о домашних кошках</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <span class="theme-icon">☀️</span>
+        <span class="theme-icon">🌙</span>
+        <div class="theme-toggle-bg"></div>
+    </button>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">
+                Всё о домашних кошках: породы, уход, советы владельцам
+                <span class="paw-icon"></span>
+            </h1>
+        </div>
+    </header>
+    <section class="intro-section">
+        <div class="intro-box">
+            <h2>Ваша полная энциклопедия по содержанию и воспитанию кошки.</h2>
+            <p>На нашем сайте вы найдёте достоверную информацию о породах, практические рекомендации по уходу, актуальные советы ветеринаров и ответы на самые частые вопросы владельцев. Мы помогаем сделать жизнь вас и вашего питомца комфортной и счастливой.</p>
+        </div>
+    </section>
+    <section class="nav-buttons">
+        <div class="nav-buttons-left">
+            
+         <a href="index.html">
+           <button class="nav-btn">Главная</button>
+         </a>
+         <a href="breeds_cat.html">
+        <button class="nav-btn">Породы кошек</button>
+        </a>
+        </div>
+        <div class="nav-buttons-right">
+            <a href="care_and_health.html">
+             <button class="nav-btn">Уход и здоровье</button>
+            </a>
+             <button class="nav-btn">Уход и FAQ</button>
+        </div>
+    </section>
+    <section class="breeds-section">
+        <div class="breeds-grid">
+            <div class="breed-card">
+                <div class="breed-image">
+                    <img src="bengal_cat.png" alt="Бенгальская кошка">
+                </div>
+                <p class="breed-name">Бенгальская кошка</p>
+            </div>
+            <div class="breed-card">
+                <div class="breed-image">
+                    <img src="britan_cat.png" alt="Британская кошка">
+                </div>
+                <p class="breed-name">Британская кошка</p>
+            </div>
+            <div class="breed-card">
+                <div class="breed-image">
+                    <img src="mein_cat.png" alt="Мейн-Кун">
+                </div>
+                <p class="breed-name">Мейн-Кун</p>
+            </div>
+            <div class="breed-card">
+                <div class="breed-image">
+                    <img src="blue_cat.png" alt="Русская голубая">
+                </div>
+                <p class="breed-name">Русская голубая</p>
+            </div>
+            <div class="breed-card">
+                <div class="breed-image">
+                    <img src="siam_cat.png" alt="Сиамская кошка">
+                </div>
+                <p class="breed-name">Сиамская кошка</p>
+            </div>
+        </div>
+    </section>
+    <section class="bottom-section">
+        <div class="bottom-left">
+            <div class="info-block">
+                <h3>Породы</h3>
+                <p>Каталог из 60+ пород с фильмами, описаниями и фото.</p>
+            </div>
+            <div class="info-block">
+                <h3>Уход</h3>
+                <p>Пошаговые инструкции по кормлению, гигиене и обустройству пространства.</p>
+            </div>
+            <div class="info-block">
+                <h3>Здоровье</h3>
+                <p>График прививок, симптомы болезней, первая помощь.</p>
+            </div>
+            <div class="info-block">
+                <h3>Советы</h3>
+                <p>Ответы на частые вопросы и лайфхаки от экспертов.</p>
+            </div>
+        </div>
+        <div class="bottom-right">
+            <div class="info-block-right">
+                <h3>Новостная строка:</h3>
+                <ul>
+                    <li>Как выбрать корм для котёнка: разбор составов [15.02.2026]</li>
+                    <li>Топ игрушек, которые точно понравятся вашей кошке [03.02.2026]</li>
+                    <li>Признаки стресса у кошки: на что обратить внимание [02.02.2026]</li>
+                    <li>Средняя цена на котят популярных пород [30.01.2026]</li>
+                    <li>Путешествие с кошкой: подготовка и безопасность [05.02.2026]</li>
+                </ul>
+            </div>
+            <div class="info-block-right">
+                <h3>Что может интересовать:</h3>
+                <ul>
+                    <li>Выбрать породу</li>
+                    <li>Здоровье кошки</li>
+                    <li>Корма и аксессуары</li>
+                    <li>Вопросы ветеринаров</li>
+                    <li>Истории владельцев</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>© Зайчикова Д.С.</p>
+    </footer>
+
+   <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            if (body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

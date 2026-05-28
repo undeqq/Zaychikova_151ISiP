@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уход и здоровье</title>
+    <link rel="stylesheet" href="care_and_health.css">
+</head>
+<body>
+    <!-- Кнопка переключения темы -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <span class="theme-icon light">☀️</span>
+        <span class="theme-icon dark">🌙</span>
+        <div class="theme-toggle-bg"></div>
+    </button>
+
+    <!-- Шапка -->
+    <header class="page-header">
+        <div class="header-content">
+            <h1 class="page-title">
+                Уход и здоровье
+            </h1>
+        </div>
+    </header>
+
+    <!-- Нав -->
+    <section class="nav-buttons">
+        <div class="nav-buttons-left">
+            <a href="index.html">
+                <button class="nav-btn">Главная</button>
+            </a>
+            <a href="breeds_cat.html">
+                <button class="nav-btn">Породы кошек</button>
+            </a>
+        </div>
+        <div class="nav-buttons-right">
+            <a href="care_and_health.html">
+                <button class="nav-btn">Уход и здоровье</button>
+            </a>
+            <button class="nav-btn">Уход и FAQ</button>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="content-grid">
+            <!-- Левая колонка -->
+            <div class="left-column">
+                <!-- Кормление -->
+                <section class="care-section">
+                    <h2 class="section-title">Базовые правила ухода/Кормление:</h2>
+                    <div class="content-with-image">
+                        <div class="image-container">
+                            <img src="feed.png" alt="Кошка ест" class="care-image">
+                        </div>
+                        <ul class="care-list">
+                            <li><strong>Рацион:</strong> сбалансированный корм (премиум-класс) или натуральное питание по рекомендации ветеринара.</li>
+                            <li><strong>График:</strong> 2-3 приёма пищи в день для взрослых, 4-5 — для котят.</li>
+                            <li><strong>Рекомендации:</strong> свежая вода, контроль порций, запрет на еду со стола.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Когти и глаза -->
+                <section class="care-section">
+                    <h2 class="section-title">Когти и глаза</h2>
+                    <ul class="care-list">
+                        <li>Подстригание когтей: 1 раз в 2-3 недели.</li>
+                        <li>Промывание глаз: ватным диском с физраствором при скоплении секрета.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Правая колонка -->
+            <div class="right-column">
+                <!-- Гигиена -->
+                <section class="care-section">
+                    <h2 class="section-title">Гигиена</h2>
+                    <div class="content-with-image">
+                        <div class="image-container">
+                            <img src="cat.png" alt="Гигиена кошки" class="care-image">
+                        </div>
+                        <ul class="care-list">
+                            <li><strong>Чистка ушей:</strong> 1 раз в неделю ватным диском с лосьоном.</li>
+                            <li><strong>Зубы:</strong> ежедневная чистка специальной пастой или сухие корма для профилактики зубного камня.</li>
+                            <li><strong>Вычёсывание:</strong> ежедневно для длинношёрстных, 1-2 раза в неделю для короткошёрстных.</li>
+                            <li><strong>Купание:</strong> 1-2 раза в год или по необходимости.</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+    </main>
+
+    <footer class="page-footer">
+        <p>© Зайчикова Д.С.</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            if (body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>
